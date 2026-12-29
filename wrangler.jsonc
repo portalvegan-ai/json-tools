@@ -1,0 +1,8 @@
+{
+  "name": "json-tools",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // TEST money: eip155:84532    REAL money: eip155:8453
+  "vars": { "NETWORK": "eip155:84532" }
+}
