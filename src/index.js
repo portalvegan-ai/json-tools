@@ -52,18 +52,6 @@ app.get("/", (c) => c.text([INFO.title, INFO.description,
   c.env.NETWORK === MAINNET ? "Real USDC on Base" : "TEST MODE (Base Sepolia)",
   ...TOOLS.map((t) => `POST ${t.path}  $${t.price}  ${t.summary}`), "/openapi.json"].join("\n")));
 
-// TEMPORARY diagnostic: remove after fixing
-app.get("/debug", async (c) => {
-  const keys = { network: c.env.NETWORK, hasKeyId: Boolean(c.env.CDP_API_KEY_ID), hasSecret: Boolean(c.env.CDP_API_KEY_SECRET) };
-  try {
-    const client = new HTTPFacilitatorClient(createFacilitatorConfig(c.env.CDP_API_KEY_ID, c.env.CDP_API_KEY_SECRET));
-    await client.getSupported();
-    return c.json({ ...keys, ok: true });
-  } catch (err) {
-    return c.json({ ...keys, ok: false, error: String(err.message).slice(0, 200) });
-  }
-});
-
 app.get("/openapi.json", (c) => c.json({
   openapi: "3.1.0",
   info: { ...INFO, version: "1.0.0", "x-guidance": INFO.description },
